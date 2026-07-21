@@ -1,0 +1,42 @@
+# MVP - Gestion d'un professeur particulier
+
+## Students
+
+- [ ] Lister les élèves
+- [ ] Ajouter un élève
+- [ ] Modifier un élève
+- [ ] Archiver / Supprimer un élève
+- [ ] Rechercher un élève
+- [ ] Voir sa fiche
+- [ ] Voir son historique de cours
+
+## Lessons
+
+- [ ] Planifier un cours
+- [ ] Modifier un cours
+- [ ] Annuler un cours
+- [ ] Marquer un cours comme effectué
+- [ ] Ajouter un compte-rendu
+- [ ] Ajouter des devoirs
+- [ ] Déplacer un cours
+- [ ] Dupliquer un cours
+
+## Agenda
+
+- [ ] Vue jour
+- [ ] Vue semaine
+- [ ] Vue mois
+- [ ] Liste des prochains cours
+- [ ] Historique des cours passés
+
+## Tableau de bord
+
+- [ ] Cours aujourd'hui
+- [ ] Cours cette semaine
+- [ ] Élèves actifs
+- [ ] Derniers comptes-rendus
+
+## Recherche
+
+- [ ] Recherche par élève
+- [ ] Recherche dans les comptes-rendus (optionnel)

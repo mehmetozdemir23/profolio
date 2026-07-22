@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
+use Rector\TypeDeclaration\Rector\StmtsAwareInterface\DeclareStrictTypesRector;
+use Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRector;
 
 return RectorConfig::configure()
     ->withPaths([
@@ -18,4 +20,10 @@ return RectorConfig::configure()
         typeDeclarations: true,
         earlyReturn: true,
     )
+    ->withRules([
+        DeclareStrictTypesRector::class,
+    ])
+    ->withSkip([
+        SafeDeclareStrictTypesRector::class,
+    ])
     ->withImportNames(removeUnusedImports: true);

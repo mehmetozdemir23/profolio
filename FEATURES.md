@@ -5,7 +5,7 @@
 - [ ] Lister les élèves
 - [ ] Ajouter un élève
 - [ ] Modifier un élève
-- [ ] Archiver / Supprimer un élève
+- [ ] Supprimer un élève (plus tard, archiver)
 - [ ] Rechercher un élève
 - [ ] Voir sa fiche
 - [ ] Voir son historique de cours

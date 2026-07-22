@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 use App\Http\Controllers\AssignmentController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LessonController;
 use App\Http\Controllers\StudentController;
 
@@ -16,6 +17,8 @@ Route::middleware('auth:sanctum')->group(function (): void {
         Route::get('/{student}/lessons', [StudentController::class, 'lessons'])->can('view', 'student');
         Route::post('/{student}/lessons', [LessonController::class, 'store'])->can('update', 'student');
     });
+
+    Route::get('dashboard', DashboardController::class);
 
     Route::prefix('lessons')->group(function (): void {
         Route::get('/', [LessonController::class, 'index']);

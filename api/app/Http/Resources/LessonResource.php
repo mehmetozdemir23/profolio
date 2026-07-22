@@ -25,6 +25,8 @@ class LessonResource extends JsonResource
             'starts_at' => $this->starts_at,
             'ends_at' => $this->ends_at,
             'notes' => $this->notes,
+            'status' => $this->status->value,
+            'student' => $this->whenLoaded('student', fn (): StudentResource => StudentResource::make($this->student)),
         ];
     }
 }

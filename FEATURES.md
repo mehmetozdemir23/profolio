@@ -21,7 +21,7 @@
 - [ ] Reconduire un cours (créneau identique, semaine suivante)
 - [ ] Déplacer un cours
 
-## Agenda
+## Schedule
 
 - [ ] Vue jour
 - [ ] Vue semaine

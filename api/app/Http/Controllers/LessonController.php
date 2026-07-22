@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\IndexLessonRequest;
 use App\Http\Requests\RescheduleLessonRequest;
 use App\Http\Requests\StoreLessonRequest;
 use App\Http\Requests\UpdateLessonRequest;
@@ -11,11 +12,44 @@ use App\Http\Resources\LessonResource;
 use App\LessonStatus;
 use App\Models\Lesson;
 use App\Models\Student;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Validation\ValidationException;
 
 class LessonController extends Controller
 {
+    public function index(IndexLessonRequest $request): AnonymousResourceCollection
+    {
+        $filter = $request->input('filter');
+
+        $lessons = $request->user()->lessons()
+            ->with([
+                'student:id,first_name,last_name,subject,grade_id',
+                'student.grade:id,name',
+            ])
+            ->when(
+                $request->filled('from'),
+                fn (Builder $query): Builder => $query->where('lessons.starts_at', '>=', $request->date('from')),
+            )
+            ->when(
+                $request->filled('to'),
+                fn (Builder $query): Builder => $query->where('lessons.starts_at', '<=', $request->date('to')),
+            )
+            ->when(
+                $filter === 'upcoming',
+                fn (Builder $query): Builder => $query->where('lessons.starts_at', '>=', now()),
+            )
+            ->when(
+                $filter === 'past',
+                fn (Builder $query): Builder => $query->where('lessons.starts_at', '<', now()),
+            )
+            ->orderBy('lessons.starts_at', $filter === 'past' ? 'desc' : 'asc')
+            ->get();
+
+        return LessonResource::collection($lessons);
+    }
+
     public function store(StoreLessonRequest $request, Student $student): JsonResponse
     {
         $lesson = $student->lessons()->create($request->validated());

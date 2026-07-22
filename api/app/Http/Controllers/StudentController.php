@@ -32,14 +32,14 @@ class StudentController extends Controller
 
     public function show(Student $student): JsonResponse
     {
-        return StudentResource::make($student->load('grade'))->response();
+        return StudentResource::make($student->load('grade:id,name'))->response();
     }
 
     public function store(StoreStudentRequest $request): JsonResponse
     {
         $student = $request->user()->students()->create($request->validated());
 
-        return StudentResource::make($student->load('grade'))
+        return StudentResource::make($student->load('grade:id,name'))
             ->response()
             ->setStatusCode(201);
     }
@@ -48,7 +48,7 @@ class StudentController extends Controller
     {
         $student->update($request->validated());
 
-        return StudentResource::make($student->load('grade'))->response();
+        return StudentResource::make($student->load('grade:id,name'))->response();
     }
 
     public function destroy(Student $student): Response

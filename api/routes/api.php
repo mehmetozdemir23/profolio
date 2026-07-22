@@ -18,6 +18,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
     });
 
     Route::prefix('lessons')->group(function (): void {
+        Route::get('/', [LessonController::class, 'index']);
         Route::patch('/{lesson}', [LessonController::class, 'update'])->can('update', 'lesson');
         Route::patch('/{lesson}/reschedule', [LessonController::class, 'reschedule'])->can('update', 'lesson');
         Route::post('/{lesson}/renew', [LessonController::class, 'renew'])->can('update', 'lesson');

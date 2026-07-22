@@ -1,6 +1,8 @@
 <?php
 
 declare(strict_types=1);
+use App\Http\Controllers\AssignmentController;
+use App\Http\Controllers\LessonController;
 use App\Http\Controllers\StudentController;
 
 Route::middleware('auth:sanctum')->group(function (): void {
@@ -12,5 +14,13 @@ Route::middleware('auth:sanctum')->group(function (): void {
         Route::delete('/{student}', [StudentController::class, 'destroy'])->can('delete', 'student');
 
         Route::get('/{student}/lessons', [StudentController::class, 'lessons'])->can('view', 'student');
+        Route::post('/{student}/lessons', [LessonController::class, 'store'])->can('update', 'student');
+    });
+
+    Route::prefix('lessons')->group(function (): void {
+        Route::patch('/{lesson}', [LessonController::class, 'update'])->can('update', 'lesson');
+        Route::patch('/{lesson}/reschedule', [LessonController::class, 'reschedule'])->can('update', 'lesson');
+        Route::post('/{lesson}/renew', [LessonController::class, 'renew'])->can('update', 'lesson');
+        Route::post('/{lesson}/assignments', [AssignmentController::class, 'store'])->can('update', 'lesson');
     });
 });

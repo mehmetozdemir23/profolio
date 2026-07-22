@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+
 use App\Models\Lesson;
 use App\Models\Student;
 use App\Models\User;
@@ -13,9 +14,8 @@ beforeEach(function (): void {
 it('lists all students', function (): void {
     Student::factory()->for($this->user)->count(3)->create();
 
-    $response = $this->getJson('/api/students');
-
-    $response->assertStatus(200)
+    $this->getJson('/api/students')
+        ->assertOk()
         ->assertJsonStructure([
             'data' => [
                 '*' => [
@@ -32,26 +32,20 @@ it('lists all students', function (): void {
 it('creates a new student', function (): void {
     $studentData = Student::factory()->for($this->user)->make()->toArray();
 
-    $response = $this->postJson('/api/students', $studentData);
+    $this->postJson('/api/students', $studentData)->assertCreated();
 
-    $response->assertStatus(201);
-
-    $student = Student::find($response->json('data.id'));
-    expect($student)->not()->toBeNull();
+    expect($this->user->students()->count())->toBe(1);
 });
 
 it('updates an existing student', function (): void {
     $student = Student::factory()->for($this->user)->create();
-    $updatedData = [
+
+    $this->patchJson("/api/students/{$student->id}", [
         'first_name' => 'UpdatedFirstName',
         'last_name' => 'UpdatedLastName',
         'subject' => 'UpdatedSubject',
         'grade_id' => $student->grade_id,
-    ];
-
-    $response = $this->patchJson("/api/students/{$student->id}", $updatedData);
-
-    $response->assertStatus(200);
+    ])->assertOk();
 
     $student->refresh();
     expect($student->first_name)->toBe('UpdatedFirstName');
@@ -62,9 +56,7 @@ it('updates an existing student', function (): void {
 it('deletes an existing student', function (): void {
     $student = Student::factory()->for($this->user)->create();
 
-    $response = $this->deleteJson("/api/students/{$student->id}");
-
-    $response->assertStatus(204);
+    $this->deleteJson("/api/students/{$student->id}")->assertNoContent();
 
     expect(Student::find($student->id))->toBeNull();
 });
@@ -84,9 +76,8 @@ it('searches students by first name or last name', function (): void {
             'last_name' => 'Smith',
         ]);
 
-    $response = $this->getJson('/api/students?search=John');
-
-    $response->assertOk()
+    $this->getJson('/api/students?search=John')
+        ->assertOk()
         ->assertJsonCount(1, 'data')
         ->assertJsonFragment([
             'id' => $john->id,
@@ -98,9 +89,8 @@ it('searches students by first name or last name', function (): void {
 it('shows a specific student', function (): void {
     $student = Student::factory()->for($this->user)->create();
 
-    $response = $this->getJson("/api/students/{$student->id}");
-
-    $response->assertStatus(200)
+    $this->getJson("/api/students/{$student->id}")
+        ->assertOk()
         ->assertJson([
             'data' => [
                 'id' => $student->id,
@@ -117,9 +107,8 @@ it('shows the lesson history of a student', function (): void {
 
     Lesson::factory()->for($student)->count(3)->create();
 
-    $response = $this->getJson("/api/students/{$student->id}/lessons");
-
-    $response->assertStatus(200)
+    $this->getJson("/api/students/{$student->id}/lessons")
+        ->assertOk()
         ->assertJsonCount(3, 'data')
         ->assertJsonStructure([
             'data' => [
@@ -174,8 +163,8 @@ it('authorizes before validating on update', function (): void {
 
 it('validates required fields when creating a student', function (): void {
     $this->postJson('/api/students', [])
-        ->assertStatus(422)
-        ->assertJsonValidationErrors(['first_name', 'last_name', 'subject', 'grade_id']);
+        ->assertUnprocessable()
+        ->assertInvalid(['first_name', 'last_name', 'subject', 'grade_id']);
 });
 
 it('rejects a non-existent grade when creating a student', function (): void {
@@ -185,6 +174,6 @@ it('rejects a non-existent grade when creating a student', function (): void {
         'subject' => 'Math',
         'grade_id' => 9999,
     ])
-        ->assertStatus(422)
-        ->assertJsonValidationErrors(['grade_id']);
+        ->assertUnprocessable()
+        ->assertInvalid(['grade_id']);
 });

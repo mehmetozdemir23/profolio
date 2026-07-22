@@ -18,8 +18,8 @@
 - [ ] Marquer un cours comme effectué
 - [ ] Ajouter un compte-rendu
 - [ ] Ajouter des devoirs
+- [ ] Reconduire un cours (créneau identique, semaine suivante)
 - [ ] Déplacer un cours
-- [ ] Dupliquer un cours
 
 ## Agenda
 

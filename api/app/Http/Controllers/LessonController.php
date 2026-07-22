@@ -37,6 +37,10 @@ class LessonController extends Controller
                 fn (Builder $query): Builder => $query->where('lessons.starts_at', '<=', $request->date('to')),
             )
             ->when(
+                $request->filled('search'),
+                fn (Builder $query): Builder => $query->where('lessons.notes', 'like', "%{$request->search}%"),
+            )
+            ->when(
                 $filter === 'upcoming',
                 fn (Builder $query): Builder => $query->where('lessons.starts_at', '>=', now()),
             )

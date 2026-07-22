@@ -29,6 +29,7 @@ class IndexLessonRequest extends FormRequest
             'from' => ['sometimes', 'date'],
             'to' => ['sometimes', 'date', ...($this->filled('from') ? ['after_or_equal:from'] : [])],
             'filter' => ['sometimes', Rule::in(['upcoming', 'past'])],
+            'search' => ['sometimes', 'string'],
         ];
     }
 }

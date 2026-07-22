@@ -87,6 +87,25 @@ it('filters lessons within a date range', function (): void {
         ->assertJsonPath('data.0.id', $inside->id);
 });
 
+it('searches lessons by report content', function (): void {
+    $student = Student::factory()->for($this->user)->create();
+
+    $match = Lesson::factory()->for($student)->create([
+        'notes' => 'Révision des équations du second degré',
+    ]);
+    Lesson::factory()->for($student)->create([
+        'notes' => 'Lecture de texte',
+    ]);
+    Lesson::factory()->for($student)->create([
+        'notes' => null,
+    ]);
+
+    $this->getJson('/api/lessons?search=équations')
+        ->assertOk()
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.id', $match->id);
+});
+
 it('returns only upcoming lessons ordered chronologically', function (): void {
     $student = Student::factory()->for($this->user)->create();
 

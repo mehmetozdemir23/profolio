@@ -6,7 +6,7 @@
 - [ ] Ajouter un élève
 - [ ] Modifier un élève
 - [ ] Supprimer un élève (plus tard, archiver)
-- [ ] Rechercher un élève
+- [x] Rechercher un élève
 - [ ] Voir sa fiche
 - [ ] Voir son historique de cours
 
@@ -38,5 +38,5 @@
 
 ## Recherche
 
-- [ ] Recherche par élève
-- [ ] Recherche dans les comptes-rendus (optionnel)
+- [x] Recherche par élève
+- [x] Recherche dans les comptes-rendus (optionnel)

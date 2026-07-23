@@ -42,7 +42,7 @@ class Student extends Model
     protected static function booted(): void
     {
         static::deleting(function (Student $student): void {
-            $student->lessons()->delete();
+            $student->lessons()->cursor()->each->delete();
         });
     }
 }

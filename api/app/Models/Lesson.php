@@ -60,6 +60,10 @@ class Lesson extends Model
                 ]);
             }
         });
+
+        static::deleting(function (self $lesson): void {
+            $lesson->assignments()->delete();
+        });
     }
 
     public function student(): BelongsTo

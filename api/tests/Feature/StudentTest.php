@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\Assignment;
 use App\Models\Lesson;
 use App\Models\Student;
 use App\Models\User;
@@ -59,6 +60,20 @@ it('deletes an existing student', function (): void {
     $this->deleteJson("/api/students/{$student->id}")->assertNoContent();
 
     expect(Student::find($student->id))->toBeNull();
+});
+
+it('deletes the lessons and assignments of a deleted student', function (): void {
+    $student = Student::factory()->for($this->user)->create();
+    $lesson = Lesson::factory()->for($student)->create();
+    $assignment = $lesson->assignments()->create([
+        'description' => 'Complete exercises 1 to 10.',
+        'due_at' => '2024-06-20',
+    ]);
+
+    $this->deleteJson("/api/students/{$student->id}")->assertNoContent();
+
+    expect(Lesson::find($lesson->id))->toBeNull();
+    expect(Assignment::find($assignment->id))->toBeNull();
 });
 
 it('searches students by first name or last name', function (): void {

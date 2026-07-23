@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\LessonStatus;
-use Carbon\CarbonInterface;
 use Database\Factories\LessonFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -33,8 +32,6 @@ class Lesson extends Model
     ];
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     #[Override]
@@ -75,9 +72,29 @@ class Lesson extends Model
         return $this->hasMany(Assignment::class);
     }
 
-    public function scopeOverlapping(Builder $query, CarbonInterface $startsAt, CarbonInterface $endsAt): Builder
+    /**
+     * Enregistre le cours après avoir vérifié que son créneau est libre.
+     *
+     * @throws ValidationException
+     */
+    public function saveInAvailableSlot(): void
     {
-        return $query->where('starts_at', '<', $endsAt)
-            ->where('ends_at', '>', $startsAt);
+        $conflict = $this->isDirty(['starts_at', 'ends_at'])
+            && $this->status !== LessonStatus::CANCELLED
+            && static::query()
+                ->where('student_id', $this->student_id)
+                ->where('status', '!=', LessonStatus::CANCELLED->value)
+                ->when($this->exists, fn (Builder $query): Builder => $query->whereKeyNot($this->getKey()))
+                ->where('starts_at', '<', $this->ends_at)
+                ->where('ends_at', '>', $this->starts_at)
+                ->exists();
+
+        if ($conflict) {
+            throw ValidationException::withMessages([
+                'starts_at' => 'Ce créneau chevauche un autre cours de cet élève.',
+            ]);
+        }
+
+        $this->save();
     }
 }

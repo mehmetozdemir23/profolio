@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+/*
+  ─────────────────────────────────────────────────────────────────────────
+  Profolio — design system
+  ─────────────────────────────────────────────────────────────────────────
+  1. Papier, pas chrome    fond crème chaud, surfaces blanches, filets 1px
+                           au lieu d'ombres portées.
+  2. Une seule Profolio       la hiérarchie du texte se fait sur trois niveaux
+                           de la même teinte, jamais sur des couleurs.
+  3. La couleur a un sens  le chroma est réservé aux statuts et au focus ;
+                           l'action principale est en Profolio, pas en bleu.
+  4. Une seule gouttière   16px, 20px dès que la surface dépasse 28rem —
+                           `gutter`, partout. Le reste tombe sur 4px.
+  5. Mouvement discret     150ms ease-out, sur opacity et transform.
+*/
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  /* surfaces */
+  --paper: oklch(0.985 0.003 85);
+  --surface: oklch(1 0 0);
+  --sunken: oklch(0.968 0.004 85);
+
+  /* filets */
+  --line: oklch(0.912 0.004 85);
+  --line-strong: oklch(0.848 0.005 85);
+
+  /* Profolio */
+  --ink: oklch(0.22 0.008 75);
+  --ink-muted: oklch(0.505 0.008 75);
+  --ink-faint: oklch(0.655 0.006 75);
+  --ink-inverse: oklch(0.985 0.003 85);
+
+  /* accent — focus, liens, nav active */
+  --accent: oklch(0.52 0.104 254);
+  --accent-hover: oklch(0.46 0.108 254);
+  --accent-soft: oklch(0.955 0.021 254);
+  --accent-line: oklch(0.892 0.043 254);
+
+  /* statuts */
+  --ok: oklch(0.462 0.09 156);
+  --ok-soft: oklch(0.958 0.024 156);
+  --ok-line: oklch(0.888 0.048 156);
+
+  --warn: oklch(0.512 0.096 72);
+  --warn-soft: oklch(0.962 0.03 72);
+  --warn-line: oklch(0.888 0.055 72);
+
+  --danger: oklch(0.508 0.148 26);
+  --danger-hover: oklch(0.452 0.156 26);
+  --danger-soft: oklch(0.962 0.019 26);
+  --danger-line: oklch(0.892 0.04 26);
+
+  --shadow-card: 0 1px 2px oklch(0.22 0.008 75 / 0.04);
+  --shadow-pop:
+    0 12px 40px -8px oklch(0.22 0.008 75 / 0.16),
+    0 2px 8px -2px oklch(0.22 0.008 75 / 0.06);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --paper: oklch(0.168 0.005 80);
+  --surface: oklch(0.211 0.006 80);
+  --sunken: oklch(0.191 0.005 80);
+
+  --line: oklch(0.282 0.006 80);
+  --line-strong: oklch(0.352 0.007 80);
+
+  --ink: oklch(0.955 0.004 85);
+  --ink-muted: oklch(0.712 0.006 85);
+  --ink-faint: oklch(0.552 0.006 85);
+  --ink-inverse: oklch(0.185 0.006 80);
+
+  --accent: oklch(0.712 0.108 254);
+  --accent-hover: oklch(0.775 0.098 254);
+  --accent-soft: oklch(0.288 0.048 254);
+  --accent-line: oklch(0.368 0.068 254);
+
+  --ok: oklch(0.735 0.108 156);
+  --ok-soft: oklch(0.272 0.045 156);
+  --ok-line: oklch(0.352 0.06 156);
+
+  --warn: oklch(0.775 0.108 72);
+  --warn-soft: oklch(0.288 0.048 72);
+  --warn-line: oklch(0.368 0.062 72);
+
+  --danger: oklch(0.712 0.135 26);
+  --danger-hover: oklch(0.768 0.125 26);
+  --danger-soft: oklch(0.292 0.055 26);
+  --danger-line: oklch(0.375 0.078 26);
+
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.24);
+  --shadow-pop:
+    0 12px 40px -8px oklch(0 0 0 / 0.55), 0 2px 8px -2px oklch(0 0 0 / 0.3);
+}
+
+@theme inline {
+  --font-sans:
+    "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+
+  --color-canvas: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-ink-inverse: var(--ink-inverse);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-ok-line: var(--ok-line);
+
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-line: var(--warn-line);
+
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-line: var(--danger-line);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-feature-settings:
+      "cv05" 1,
+      "ss03" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Une seule règle de focus pour toute l'application. */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+
+  /* Les champs natifs héritent de la teinte, jamais du bleu système. */
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--ink-faint);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Micro-titre en capitales : sert d'étiquette de section partout. */
+@utility eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* Chiffres alignés — pour les heures, compteurs et tableaux. */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* La gouttière des surfaces — elle suit la largeur de la carte, pas celle de
+   la fenêtre. */
+@utility gutter {
+  padding-inline: 1rem;
+
+  @container (width >= 28rem) {
+    padding-inline: 1.25rem;
+  }
+}
+
+@utility surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}

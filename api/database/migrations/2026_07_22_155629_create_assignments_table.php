@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('assignments', function (Blueprint $table): void {
@@ -17,12 +14,11 @@ return new class extends Migration
             $table->text('description');
             $table->date('due_at');
             $table->timestamps();
+
+            $table->index('lesson_id');
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('assignments');

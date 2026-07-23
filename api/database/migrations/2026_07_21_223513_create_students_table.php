@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('students', function (Blueprint $table): void {
@@ -19,12 +16,12 @@ return new class extends Migration
             $table->string('last_name');
             $table->string('subject');
             $table->timestamps();
+
+            $table->index('user_id');
+            $table->index('grade_id');
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('students');

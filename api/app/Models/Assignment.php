@@ -15,6 +15,9 @@ class Assignment extends Model
         'due_at',
     ];
 
+    /**
+     * @return array<string, string>
+     */
     #[Override]
     protected function casts(): array
     {

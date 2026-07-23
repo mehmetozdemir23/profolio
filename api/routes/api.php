@@ -1,8 +1,10 @@
 <?php
 
 declare(strict_types=1);
+
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GradeController;
 use App\Http\Controllers\LessonController;
 use App\Http\Controllers\StudentController;
 
@@ -19,6 +21,8 @@ Route::middleware('auth:sanctum')->group(function (): void {
     });
 
     Route::get('dashboard', DashboardController::class);
+
+    Route::get('grades', GradeController::class);
 
     Route::prefix('lessons')->group(function (): void {
         Route::get('/', [LessonController::class, 'index']);

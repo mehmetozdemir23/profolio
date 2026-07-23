@@ -14,8 +14,6 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 class StudentFactory extends Factory
 {
     /**
-     * Define the model's default state.
-     *
      * @return array<string, mixed>
      */
     public function definition(): array
@@ -24,7 +22,7 @@ class StudentFactory extends Factory
             'first_name' => fake()->firstName(),
             'last_name' => fake()->lastName(),
             'subject' => fake()->word(),
-            'grade_id' => Grade::factory(),
+            'grade_id' => Grade::query()->inRandomOrder()->value('id') ?? Grade::factory(),
         ];
     }
 }

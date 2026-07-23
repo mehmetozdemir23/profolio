@@ -12,4 +12,9 @@ class Grade extends Model
 {
     /** @use HasFactory<GradeFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'name',
+        'order',
+    ];
 }

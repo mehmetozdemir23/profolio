@@ -45,7 +45,7 @@ it('never exposes the password hash', function (): void {
         'password' => 'password',
     ])->assertOk();
 
-    expect($response->json('data'))->toHaveKeys(['id', 'name', 'email'])
+    expect($response->json('data'))->toHaveKeys(['id', 'first_name', 'last_name', 'email'])
         ->and($response->json('data'))->not->toHaveKey('password');
 });
 
@@ -68,7 +68,8 @@ it('returns the authenticated user', function (): void {
         ->getJson('/api/user')
         ->assertOk()
         ->assertJsonPath('data.id', $user->id)
-        ->assertJsonPath('data.name', $user->name)
+        ->assertJsonPath('data.first_name', $user->first_name)
+        ->assertJsonPath('data.last_name', $user->last_name)
         ->assertJsonPath('data.email', $user->email);
 });
 

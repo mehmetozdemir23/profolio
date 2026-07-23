@@ -6,9 +6,17 @@ use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GradeController;
 use App\Http\Controllers\LessonController;
+use App\Http\Controllers\SessionController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\UserController;
+
+Route::post('login', [SessionController::class, 'store'])->middleware('throttle:6,1');
 
 Route::middleware('auth:sanctum')->group(function (): void {
+    Route::post('logout', [SessionController::class, 'destroy']);
+
+    Route::get('user', UserController::class);
+
     Route::prefix('students')->group(function (): void {
         Route::get('/', [StudentController::class, 'index']);
         Route::post('/', [StudentController::class, 'store']);
